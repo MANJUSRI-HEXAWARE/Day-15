@@ -1,0 +1,28 @@
+TASK 5 - BEFORE AND AFTER NONE HANDLING
+
+BEFORE (illustrative unsafe code):
+
+def find_order_by_id(orders, order_id):
+    for order in orders:
+        if order.order_id == order_id:
+            return order
+    # Implicit None when not found
+
+order = find_order_by_id(orders, 99)
+print(order.amount)  # AttributeError if missing
+
+AFTER (implemented in source code):
+
+def find_order_by_id(orders, order_id) -> Order | None:
+    for order in orders:
+        if order.order_id == order_id:
+            return order
+    return None
+
+def describe_order(orders, order_id):
+    if (order := find_order_by_id(orders, order_id)) is None:
+        return f'Order {order_id} not found'
+    return f'Order {order_id}: amount = {order.amount}'
+
+The optional return is explicit, and the guard clause prevents unsafe attribute access.
+

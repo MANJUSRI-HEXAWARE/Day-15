@@ -1,0 +1,41 @@
+TASK 1: Individual validation rules
+ID | Amount | Pincode | Stock | Coupon | Payment
+1 | True | True | True | True | True
+2 | False | True | True | True | True
+3 | True | False | True | True | True
+4 | True | True | False | True | True
+5 | True | True | True | False | True
+6 | True | True | True | True | False
+7 | True | True | True | True | True
+8 | True | True | True | True | True
+9 | True | True | True | True | True
+10 | True | True | False | True | True
+
+TASK 2: Combined rules
+Accepted: [1, 7, 8, 9]
+Rejected: [2, 3, 4, 5, 6, 10]
+Invalid amount OR unavailable stock: [2, 4, 10]
+
+TASK 3: Accepted order totals
+Total payable: 4000 | Highest: 1500
+
+TASK 4: Sample tax on 1000
+Tamil Nadu 50.00
+Kerala 80.00
+Karnataka 100.00
+
+TASK 5: Safe lookup
+Order 7: amount = 1200
+Order 99 not found
+
+TEST CASE RESULTS
+test_filter (test_order_validation.TestOrders.test_filter) ... ok
+test_lookup (test_order_validation.TestOrders.test_lookup) ... ok
+test_rules (test_order_validation.TestOrders.test_rules) ... ok
+test_tax (test_order_validation.TestOrders.test_tax) ... ok
+test_totals (test_order_validation.TestOrders.test_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
