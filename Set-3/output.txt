@@ -1,0 +1,45 @@
+TASK 1 - Due dates and overdue days
+Reference date: 2026-12-10
+I101 Due: 2026-10-31 Overdue: 40
+I102 Due: 2026-10-31 Overdue: 40
+I103 Due: 2026-12-01 Overdue: 9
+I104 Due: 2026-12-10 Overdue: 0
+I105 Due: 2026-12-31 Overdue: 0
+
+TASK 2 - Time-zone conversion
+UTC 2026-01-15T02:00:00+00:00
+Asia/Kolkata 2026-01-15T07:30:00+05:30
+America/New_York 2026-01-14T21:00:00-05:00
+UTC 2026-07-15T20:00:00+00:00
+Asia/Kolkata 2026-07-16T01:30:00+05:30
+America/New_York 2026-07-15T16:00:00-04:00
+Naive datetime: 2026-01-15 02:00:00
+Aware datetime: 2026-01-15 02:00:00+00:00
+
+TASK 3 - Next working day
+After Friday 2026-12-04: 2026-12-08
+
+TASK 4 - Invoice lookup
+I101: Amount = 5000.00
+I999: Invoice not found
+
+TASK 5 - Sorted overdue invoices
+I102 40 days Amount: 8000.00
+I101 40 days Amount: 5000.00
+I103 9 days Amount: 3000.00
+
+TIME-ZONE AND BOUNDARY TESTS
+PASS: New York previous-day rollover
+PASS: Kolkata next-day rollover
+PASS: New York winter offset
+PASS: New York summer DST offset
+PASS: Time-zone round trip
+PASS: Leap-year due date
+PASS: Exactly due today
+PASS: Future due date
+PASS: One day overdue
+PASS: Weekend and holiday skipped
+PASS: Missing invoice
+PASS: Sorting and amount tie-break
+PASS: Naive timestamp rejected
+13/13 tests passed
