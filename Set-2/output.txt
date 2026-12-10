@@ -1,0 +1,41 @@
+TASK 1 - Callable discounts (base fee: 10000)
+Early-bird: 9000.00
+Sibling: 9500.00
+Scholarship: 9000.00
+
+TASK 2 - Discount chain
+Early-bird: 10000 -> 9000.00
+Sibling: 9000.00 -> 8550.00
+Scholarship: 8550.00 -> 7550.00
+Final payable: 7550.00
+Reverse order payable: 7695.00
+
+TASK 3 - Refactoring
+Original: [('Asha', 9000), ('Ravi', 8000)]
+Refactored: [('Asha', 9000), ('Ravi', 8000)]
+Same behaviour: True
+
+TASK 4 - Callable references
+Constructor via map: [Student(name='Asha', fee=10000), Student(name='Ravi', fee=8000)]
+Sorted via bound method: [Student(name='Ravi', fee=8000), Student(name='Asha', fee=10000)]
+Payable via bound method and map: [Decimal('9000.00'), Decimal('7200.00')]
+Dispatch full: 10000
+Dispatch discounted: 9000.00
+Dispatch constructor: Student(name='Kiran', fee=7000)
+
+TASK 5 - Late binding
+Before: [150.0, 150.0, 150.0]
+After: [50.0, 100.0, 150.0]
+Default arguments capture each rate when the lambda is created.
+
+UNIT TESTS
+test_callable_references (__main__.TestFeeEngine.test_callable_references) ... ok
+test_callable_rules (__main__.TestFeeEngine.test_callable_rules) ... ok
+test_closure (__main__.TestFeeEngine.test_closure) ... ok
+test_discount_order (__main__.TestFeeEngine.test_discount_order) ... ok
+test_refactoring (__main__.TestFeeEngine.test_refactoring) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
